@@ -16,6 +16,7 @@
       margin: 0; min-height: 100vh; font-family: 'Montserrat', sans-serif;
       background: var(--bg); color: var(--text); display: flex;
       flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
+      transition: background 0.5s ease;
     }
     .space { position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #050505 100%); }
     .nebula {
@@ -25,14 +26,16 @@
       filter: blur(80px); animation: drift 20s infinite alternate linear;
     }
     @keyframes drift { from { transform: rotate(0deg) scale(1); } to { transform: rotate(5deg) scale(1.1); } }
+    
     .progress-container { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: var(--line); z-index: 10; }
     #progress-bar { height: 100%; width: 0%; background: var(--gold); transition: width 0.6s var(--ease); box-shadow: 0 0 15px var(--gold); }
+    
     .wrap { width: 90%; max-width: 750px; position: relative; }
     .slide { display: none; }
     .slide.active { display: block; animation: fadeIn 0.8s var(--ease) forwards; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     
-    h1 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); font-weight: 300; line-height: 1.3; margin-bottom: 2rem; min-height: 3.5rem; }
+    h1 { font-size: clamp(1.4rem, 4.2vw, 2.1rem); font-weight: 300; line-height: 1.4; margin-bottom: 2rem; min-height: 4rem; }
     h1 strong { font-weight: 600; color: var(--gold); }
     
     .options { display: grid; gap: 10px; margin-top: 1rem; }
@@ -41,7 +44,7 @@
       border-radius: 12px; color: rgba(255,255,255,0.8); text-align: left;
       cursor: pointer; transition: all 0.3s var(--ease); font-size: 0.95rem; font-family: inherit;
     }
-    .opt:hover { background: rgba(255,255,255,0.08); border-color: var(--gold); }
+    .opt:hover { border-color: var(--gold); background: rgba(255,255,255,0.05); }
     .opt.selected { background: var(--gold); color: #000; font-weight: 600; transform: scale(1.02); }
 
     .input-main {
@@ -55,9 +58,9 @@
       letter-spacing: 0.1em; cursor: pointer; transition: all 0.3s var(--ease); margin-top: 2rem;
     }
     
-    /* Efeito de "Dor" Visual */
-    .pain-flash { animation: flashRed 0.5s var(--ease); }
-    @keyframes flashRed { 0% { background: var(--bg); } 50% { background: #2a0a0a; } 100% { background: var(--bg); } }
+    /* INTERAÇÃO DE DOR */
+    .pain-flash { animation: flashRed 0.6s var(--ease); }
+    @keyframes flashRed { 0% { background: var(--bg); } 50% { background: #220505; } 100% { background: var(--bg); } }
 
     .loading-bar { width: 100%; height: 2px; background: var(--line); margin-top: 20px; overflow: hidden; position: relative; }
     .loading-fill { position: absolute; height: 100%; background: var(--gold); width: 0%; animation: load 3s linear forwards; }
@@ -71,8 +74,8 @@
   <main class="wrap">
     <section id="intro" class="slide active">
       <h1>Diagnóstico de <strong>Alinhamento de Autoridade</strong></h1>
-      <p style="color:rgba(255,255,255,0.6); margin-bottom: 2rem;">Descubra o nível de desalinhamento entre sua reputação real e sua presença no Instagram.</p>
-      <button class="btn" onclick="start()">Iniciar Avaliação</button>
+      <p style="color:rgba(255,255,255,0.6); margin-bottom: 2rem;">Para profissionais que sentem que seu valor real não está sendo traduzido no Instagram.</p>
+      <button class="btn" onclick="start()">Iniciar Diagnóstico</button>
     </section>
 
     <section id="form-step" class="slide">
@@ -83,28 +86,32 @@
 
     <section id="loading-step" class="slide">
       <h1>Analisando seu <strong>perfil estratégico...</strong></h1>
-      <p style="color:var(--gold)">Mapeando inconsistências de posicionamento.</p>
+      <p style="color:var(--gold)">Identificando inconsistências de posicionamento.</p>
       <div class="loading-bar"><div class="loading-fill"></div></div>
     </section>
 
     <section id="final" class="slide">
-      <h1>Diagnóstico <strong>Enviado</strong></h1>
-      <p id="final-msg" style="color:rgba(255,255,255,0.7); line-height:1.7;">Se houver alinhamento entre seu momento e meu trabalho de alto nível, entrarei em contato via WhatsApp.</p>
+      <h1>Diagnóstico <strong>Enviado com Sucesso.</strong></h1>
+      <p style="color:rgba(255,255,255,0.7); line-height:1.7;">Se houver alinhamento entre seu momento e meu trabalho, entrarei em contato. Caso contrário, este diagnóstico já serviu para te dar clareza do que está desalinhado.</p>
     </section>
   </main>
 
   <script>
-    const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbwRUJ-qyd0LMRt_Kzq_qDez0ZWcd3GHeKQdc_XpZZDUjoyqa_b3iM4WTo8xEvnkPhZRwA/exec"; 
+    const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbxdHHVq9w89QKG8Y_M5MLqqxx80N1FI72QcoSA93VrM_VimGxXz0cbHWzdK7qSP6URdbQ/exec"; // <--- COLOQUE SUA URL AQUI
 
     const QUESTIONS = [
       { id:"nome", label:"Para começar, qual seu **nome completo**?", kind:"input", type:"text" },
       { id:"area", label:"Qual sua **área de atuação**?", kind:"input", type:"text" },
-      { id:"percepcao", label:"No Instagram, sua **percepção de autoridade**:", kind:"choice", options:["Aumenta", "Se mantém", "Diminui (Pareço menos do que sou)"], triggerPain: true },
-      { id:"sentimento", label:"Seu perfil hoje te coloca em um **nível abaixo** do real?", kind:"choice", options:["Sim", "É neutro", "Não, representa bem"], triggerPain: true },
-      { id:"uso", label:"Como você usa o Instagram hoje?", kind:"choice", options:["Estratégico", "Posto quando sobra tempo", "Sem estratégia clara"] },
-      { id:"bloqueio", label:"Já deixou de postar por medo de parecer **amador**?", kind:"choice", options:["Sim", "Às vezes", "Não"], triggerPain: true },
+      { id:"faturamento", label:"Hoje, seu faturamento vem principalmente do:", kind:"choice", options:["Offline", "Online", "Híbrido"] },
+      { id:"nivel", label:"Você se considera um profissional:", kind:"choice", options:["Iniciante", "Em crescimento", "Consolidado no mercado"] },
+      { id:"percepcao", label:"Quando um cliente offline entra no seu Instagram, a percepção de autoridade:", kind:"choice", options:["Aumenta", "Se mantém", "Diminui (Pareço amador)"], triggerPain: true },
+      { id:"sentimento", label:"Seu Instagram hoje representa quem você é profissionalmente?", kind:"choice", options:["Sim, representa", "É neutro", "Não, me coloca abaixo do real"], triggerPain: true },
+      { id:"uso", label:"Hoje, seu Instagram é usado para:", kind:"choice", options:["Divulgar meu trabalho", "Postar quando sobra tempo", "Presença mínima", "Sem estratégia clara"] },
+      { id:"bloqueio", label:"Já deixou de postar por medo de parecer **amador**?", kind:"choice", options:["Sim", "Não"], triggerPain: true },
+      { id:"objetivo", label:"Para você, o Instagram deve servir principalmente para:", kind:"choice", options:["Crescer seguidores", "Gerar autoridade e confiança", "Vender serviços estrategicamente"] },
       { id:"invest", label:"Quanto pretende **investir mensalmente** no seu posicionamento?", kind:"choice", options:["R$ 1.500 – R$ 3.000", "R$ 3.000 – R$ 7.000", "R$ +7.000"] },
-      { id:"whatsapp", label:"Seu melhor **WhatsApp** (com DDD):", kind:"input", type:"tel" }
+      { id:"tempo", label:"Quanto tempo teria para aplicar uma estratégia?", kind:"choice", options:["Pouco tempo", "Tempo limitado", "Sigo o direcionamento estratégico"] },
+      { id:"whatsapp", label:"Em qual **WhatsApp** podemos entrar em contato?", kind:"input", type:"tel" }
     ];
 
     let currentStep = 0;
@@ -112,7 +119,7 @@
 
     function start() { showStep('form-step'); renderQuestion(); }
 
-    function typeWriter(text, element) {
+    function typeWriter(text, element, callback) {
       let i = 0;
       element.innerHTML = '';
       function type() {
@@ -126,8 +133,8 @@
             element.innerHTML += text.charAt(i);
             i++;
           }
-          setTimeout(type, 20);
-        }
+          setTimeout(type, 15);
+        } else if (callback) { callback(); }
       }
       type();
     }
@@ -139,31 +146,38 @@
       const nextBtn = document.getElementById('next-btn');
       
       updateProgress();
-      typeWriter(q.label, label);
-      area.innerHTML = '';
-      nextBtn.style.display = q.kind === 'input' ? 'block' : 'none';
+      area.style.opacity = '0';
+      nextBtn.style.display = 'none';
 
-      if(q.kind === 'choice') {
-        const div = document.createElement('div'); div.className = 'options';
-        q.options.forEach(o => {
-          const b = document.createElement('button'); b.className = 'opt';
-          b.textContent = o;
-          b.onclick = () => {
-            answers[q.id] = o;
-            if(q.triggerPain && (o.includes('Diminui') || o.includes('Sim'))) {
-              document.body.classList.add('pain-flash');
-              setTimeout(() => document.body.classList.remove('pain-flash'), 500);
-            }
-            next();
-          };
-          div.appendChild(b);
-        });
-        area.appendChild(div);
-      } else {
-        const i = document.createElement('input'); i.className = 'input-main'; i.type = q.type;
-        i.onkeydown = (e) => { if(e.key === 'Enter') next(); };
-        area.appendChild(i); setTimeout(() => i.focus(), 500);
-      }
+      typeWriter(q.label, label, () => {
+        area.style.opacity = '1';
+        area.style.transition = 'opacity 0.5s ease';
+        
+        if(q.kind === 'choice') {
+          const div = document.createElement('div'); div.className = 'options';
+          q.options.forEach(o => {
+            const b = document.createElement('button'); b.className = 'opt';
+            b.textContent = o;
+            b.onclick = () => {
+              answers[q.id] = o;
+              // INTERAÇÃO DE DOR
+              if(q.triggerPain && (o.includes('Diminui') || o.includes('Não') || o.includes('Sim') || o.includes('abaixo'))) {
+                document.body.classList.add('pain-flash');
+                setTimeout(() => document.body.classList.remove('pain-flash'), 600);
+              }
+              next();
+            };
+            div.appendChild(b);
+          });
+          area.appendChild(div);
+        } else {
+          const i = document.createElement('input'); i.className = 'input-main'; i.type = q.type; i.placeholder = 'Digite aqui...';
+          i.onkeydown = (e) => { if(e.key === 'Enter') next(); };
+          area.appendChild(i);
+          nextBtn.style.display = 'block';
+          setTimeout(() => i.focus(), 100);
+        }
+      });
     }
 
     function next() {
@@ -174,13 +188,14 @@
         answers[q.id] = val;
       }
       
-      if (currentStep === 5) { // Após a pergunta de "bloqueio", mostra análise
+      // INTERAÇÃO: Mostrar barra de análise antes do bloco final
+      if (currentStep === 8) { 
         showStep('loading-step');
         setTimeout(() => {
           currentStep++;
           showStep('form-step');
           renderQuestion();
-        }, 3200);
+        }, 3000);
       } else if (currentStep < QUESTIONS.length - 1) {
         currentStep++;
         renderQuestion();
@@ -194,7 +209,8 @@
 
     async function finish() {
       showStep('final');
-      await fetch(ENDPOINT_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(answers) });
+      const payload = { submittedAt: new Date().toLocaleString(), ...answers };
+      await fetch(ENDPOINT_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(payload) });
     }
 
     document.getElementById('next-btn').addEventListener('click', next);
