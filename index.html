@@ -15,8 +15,7 @@
     body {
       margin: 0; min-height: 100vh; font-family: 'Montserrat', sans-serif;
       background: var(--bg); color: var(--text); display: flex;
-      flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
-      transition: background 0.5s ease;
+      flex-direction: column; align-items: center; justify-content: center; overflow-x: hidden;
     }
     .space { position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #050505 100%); }
     .nebula {
@@ -30,17 +29,16 @@
     .progress-container { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: var(--line); z-index: 10; }
     #progress-bar { height: 100%; width: 0%; background: var(--gold); transition: width 0.6s var(--ease); box-shadow: 0 0 15px var(--gold); }
     
-    .wrap { width: 90%; max-width: 750px; position: relative; }
-    .slide { display: none; }
-    .slide.active { display: block; animation: fadeIn 0.8s var(--ease) forwards; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .wrap { width: 90%; max-width: 750px; position: relative; z-index: 2; }
+    .slide { display: none; opacity: 0; transform: translateY(10px); }
+    .slide.active { display: block; opacity: 1; transform: translateY(0); transition: all 0.6s var(--ease); }
     
-    h1 { font-size: clamp(1.4rem, 4.2vw, 2.1rem); font-weight: 300; line-height: 1.4; margin-bottom: 2rem; min-height: 4rem; }
+    h1 { font-size: clamp(1.3rem, 4vw, 2rem); font-weight: 300; line-height: 1.4; margin-bottom: 1.5rem; min-height: 3.5rem; }
     h1 strong { font-weight: 600; color: var(--gold); }
     
-    .options { display: grid; gap: 10px; margin-top: 1rem; }
+    .options { display: grid; gap: 10px; margin-top: 1rem; opacity: 0; animation: fadeIn 0.5s forwards 0.3s; }
     .opt {
-      background: var(--glass); border: 1px solid var(--line); padding: 1.1rem;
+      background: var(--glass); border: 1px solid var(--line); padding: 1rem;
       border-radius: 12px; color: rgba(255,255,255,0.8); text-align: left;
       cursor: pointer; transition: all 0.3s var(--ease); font-size: 0.95rem; font-family: inherit;
     }
@@ -49,15 +47,18 @@
 
     .input-main {
       width: 100%; background: transparent; border: none; border-bottom: 2px solid var(--line);
-      padding: 1rem 0; font-size: 1.4rem; color: var(--gold); outline: none; font-family: inherit;
+      padding: 1rem 0; font-size: 1.3rem; color: var(--gold); outline: none; font-family: inherit;
+      opacity: 0; animation: fadeIn 0.5s forwards 0.3s;
     }
 
     .btn {
-      background: var(--gold); color: #000; border: none; padding: 1rem 2.5rem;
+      background: var(--gold); color: #000; border: none; padding: 0.8rem 2.2rem;
       border-radius: 100px; font-weight: 600; text-transform: uppercase;
       letter-spacing: 0.1em; cursor: pointer; transition: all 0.3s var(--ease); margin-top: 2rem;
     }
     
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
     /* INTERAÇÃO DE DOR */
     .pain-flash { animation: flashRed 0.6s var(--ease); }
     @keyframes flashRed { 0% { background: var(--bg); } 50% { background: #220505; } 100% { background: var(--bg); } }
@@ -74,7 +75,7 @@
   <main class="wrap">
     <section id="intro" class="slide active">
       <h1>Diagnóstico de <strong>Alinhamento de Autoridade</strong></h1>
-      <p style="color:rgba(255,255,255,0.6); margin-bottom: 2rem;">Para profissionais que sentem que seu valor real não está sendo traduzido no Instagram.</p>
+      <p style="color:rgba(255,255,255,0.6); margin-bottom: 2rem;">Avaliação exclusiva para alinhar sua reputação real ao seu posicionamento no Instagram.</p>
       <button class="btn" onclick="start()">Iniciar Diagnóstico</button>
     </section>
 
@@ -86,31 +87,31 @@
 
     <section id="loading-step" class="slide">
       <h1>Analisando seu <strong>perfil estratégico...</strong></h1>
-      <p style="color:var(--gold)">Identificando inconsistências de posicionamento.</p>
+      <p style="color:var(--gold)">Mapeando inconsistências de posicionamento.</p>
       <div class="loading-bar"><div class="loading-fill"></div></div>
     </section>
 
     <section id="final" class="slide">
-      <h1>Diagnóstico <strong>Enviado com Sucesso.</strong></h1>
-      <p style="color:rgba(255,255,255,0.7); line-height:1.7;">Se houver alinhamento entre seu momento e meu trabalho, entrarei em contato. Caso contrário, este diagnóstico já serviu para te dar clareza do que está desalinhado.</p>
+      <h1>Diagnóstico <strong>Enviado.</strong></h1>
+      <p style="color:rgba(255,255,255,0.7); line-height:1.7;">Se houver alinhamento entre seu momento e meu trabalho de alto nível, entrarei em contato via WhatsApp.</p>
     </section>
   </main>
 
   <script>
-    const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbxdHHVq9w89QKG8Y_M5MLqqxx80N1FI72QcoSA93VrM_VimGxXz0cbHWzdK7qSP6URdbQ/exec"; // <--- COLOQUE SUA URL AQUI
+    const ENDPOINT_URL = "SUA_URL_AQUI"; // <--- COLOQUE SUA URL AQUI
 
     const QUESTIONS = [
       { id:"nome", label:"Para começar, qual seu **nome completo**?", kind:"input", type:"text" },
       { id:"area", label:"Qual sua **área de atuação**?", kind:"input", type:"text" },
-      { id:"faturamento", label:"Hoje, seu faturamento vem principalmente do:", kind:"choice", options:["Offline", "Online", "Híbrido"] },
+      { id:"faturamento", label:"Hoje, seu faturamento vem principalmente do:", kind:"choice", options:["Mercado Offline", "Mercado Online", "Equilibrado"] },
       { id:"nivel", label:"Você se considera um profissional:", kind:"choice", options:["Iniciante", "Em crescimento", "Consolidado no mercado"] },
-      { id:"percepcao", label:"Quando um cliente offline entra no seu Instagram, a percepção de autoridade:", kind:"choice", options:["Aumenta", "Se mantém", "Diminui (Pareço amador)"], triggerPain: true },
-      { id:"sentimento", label:"Seu Instagram hoje representa quem você é profissionalmente?", kind:"choice", options:["Sim, representa", "É neutro", "Não, me coloca abaixo do real"], triggerPain: true },
+      { id:"percepcao", label:"Quando um cliente offline entra no seu Instagram, a percepção:", kind:"choice", options:["Aumenta", "Se mantém", "Diminui (Pareço amador)"], triggerPain: true },
+      { id:"sentimento", label:"Seu Instagram hoje representa bem quem você é profissionalmente?", kind:"choice", options:["Sim", "É neutro", "Não, me coloca abaixo do real"], triggerPain: true },
       { id:"uso", label:"Hoje, seu Instagram é usado para:", kind:"choice", options:["Divulgar meu trabalho", "Postar quando sobra tempo", "Presença mínima", "Sem estratégia clara"] },
       { id:"bloqueio", label:"Já deixou de postar por medo de parecer **amador**?", kind:"choice", options:["Sim", "Não"], triggerPain: true },
-      { id:"objetivo", label:"Para você, o Instagram deve servir principalmente para:", kind:"choice", options:["Crescer seguidores", "Gerar autoridade e confiança", "Vender serviços estrategicamente"] },
-      { id:"invest", label:"Quanto pretende **investir mensalmente** no seu posicionamento?", kind:"choice", options:["R$ 1.500 – R$ 3.000", "R$ 3.000 – R$ 7.000", "R$ +7.000"] },
-      { id:"tempo", label:"Quanto tempo teria para aplicar uma estratégia?", kind:"choice", options:["Pouco tempo", "Tempo limitado", "Sigo o direcionamento estratégico"] },
+      { id:"objetivo", label:"O Instagram deve servir principalmente para:", kind:"choice", options:["Seguidores", "Autoridade e Confiança", "Vendas Estratégicas"] },
+      { id:"invest", label:"Quanto pretende **investir mensalmente** no seu posicionamento?", kind:"choice", options:["R$ 1.500 – 3.000", "R$ 3.000 – 7.000", "R$ +7.000"] },
+      { id:"tempo", label:"Tempo disponível para aplicar a estratégia:", kind:"choice", options:["Pouco tempo", "Tempo limitado", "Sigo o direcionamento"] },
       { id:"whatsapp", label:"Em qual **WhatsApp** podemos entrar em contato?", kind:"input", type:"tel" }
     ];
 
@@ -126,15 +127,14 @@
         if (i < text.length) {
           if (text.substr(i, 2) === '**') {
             let end = text.indexOf('**', i + 2);
-            let boldText = text.substring(i + 2, end);
-            element.innerHTML += `<strong>${boldText}</strong>`;
+            element.innerHTML += `<strong>${text.substring(i + 2, end)}</strong>`;
             i = end + 2;
           } else {
             element.innerHTML += text.charAt(i);
             i++;
           }
           setTimeout(type, 15);
-        } else if (callback) { callback(); }
+        } else if (callback) callback();
       }
       type();
     }
@@ -146,13 +146,10 @@
       const nextBtn = document.getElementById('next-btn');
       
       updateProgress();
-      area.style.opacity = '0';
+      area.innerHTML = '';
       nextBtn.style.display = 'none';
 
       typeWriter(q.label, label, () => {
-        area.style.opacity = '1';
-        area.style.transition = 'opacity 0.5s ease';
-        
         if(q.kind === 'choice') {
           const div = document.createElement('div'); div.className = 'options';
           q.options.forEach(o => {
@@ -160,7 +157,6 @@
             b.textContent = o;
             b.onclick = () => {
               answers[q.id] = o;
-              // INTERAÇÃO DE DOR
               if(q.triggerPain && (o.includes('Diminui') || o.includes('Não') || o.includes('Sim') || o.includes('abaixo'))) {
                 document.body.classList.add('pain-flash');
                 setTimeout(() => document.body.classList.remove('pain-flash'), 600);
@@ -171,7 +167,7 @@
           });
           area.appendChild(div);
         } else {
-          const i = document.createElement('input'); i.className = 'input-main'; i.type = q.type; i.placeholder = 'Digite aqui...';
+          const i = document.createElement('input'); i.className = 'input-main'; i.type = q.type; i.placeholder = 'Digite e aperte Enter';
           i.onkeydown = (e) => { if(e.key === 'Enter') next(); };
           area.appendChild(i);
           nextBtn.style.display = 'block';
@@ -188,7 +184,7 @@
         answers[q.id] = val;
       }
       
-      // INTERAÇÃO: Mostrar barra de análise antes do bloco final
+      // ANÁLISE ESTRATÉGICA (CARREGAMENTO)
       if (currentStep === 8) { 
         showStep('loading-step');
         setTimeout(() => {
