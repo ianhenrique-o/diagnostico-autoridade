@@ -15,8 +15,10 @@
     body {
       margin: 0; min-height: 100vh; font-family: 'Montserrat', sans-serif;
       background: var(--bg); color: var(--text); display: flex;
-      flex-direction: column; align-items: center; justify-content: center; overflow-x: hidden;
+      flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
     }
+    
+    /* Background Animado */
     .space { position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #050505 100%); }
     .nebula {
       position: absolute; inset: -50%;
@@ -30,15 +32,16 @@
     #progress-bar { height: 100%; width: 0%; background: var(--gold); transition: width 0.6s var(--ease); box-shadow: 0 0 15px var(--gold); }
     
     .wrap { width: 90%; max-width: 750px; position: relative; z-index: 2; }
-    .slide { display: none; opacity: 0; transform: translateY(10px); }
-    .slide.active { display: block; opacity: 1; transform: translateY(0); transition: all 0.6s var(--ease); }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.8s var(--ease) forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     
-    h1 { font-size: clamp(1.3rem, 4vw, 2rem); font-weight: 300; line-height: 1.4; margin-bottom: 1.5rem; min-height: 3.5rem; }
+    h1 { font-size: clamp(1.4rem, 4.2vw, 2.1rem); font-weight: 300; line-height: 1.4; margin-bottom: 2rem; min-height: 4rem; }
     h1 strong { font-weight: 600; color: var(--gold); }
     
-    .options { display: grid; gap: 10px; margin-top: 1rem; opacity: 0; animation: fadeIn 0.5s forwards 0.3s; }
+    .options { display: grid; gap: 10px; margin-top: 1rem; }
     .opt {
-      background: var(--glass); border: 1px solid var(--line); padding: 1rem;
+      background: var(--glass); border: 1px solid var(--line); padding: 1.1rem;
       border-radius: 12px; color: rgba(255,255,255,0.8); text-align: left;
       cursor: pointer; transition: all 0.3s var(--ease); font-size: 0.95rem; font-family: inherit;
     }
@@ -47,35 +50,32 @@
 
     .input-main {
       width: 100%; background: transparent; border: none; border-bottom: 2px solid var(--line);
-      padding: 1rem 0; font-size: 1.3rem; color: var(--gold); outline: none; font-family: inherit;
-      opacity: 0; animation: fadeIn 0.5s forwards 0.3s;
+      padding: 1rem 0; font-size: 1.4rem; color: var(--gold); outline: none; font-family: inherit;
     }
 
     .btn {
-      background: var(--gold); color: #000; border: none; padding: 0.8rem 2.2rem;
+      background: var(--gold); color: #000; border: none; padding: 1rem 2.5rem;
       border-radius: 100px; font-weight: 600; text-transform: uppercase;
       letter-spacing: 0.1em; cursor: pointer; transition: all 0.3s var(--ease); margin-top: 2rem;
     }
     
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* INTERAÇÃO DE DOR */
+    /* Interação de Dor Visual */
     .pain-flash { animation: flashRed 0.6s var(--ease); }
-    @keyframes flashRed { 0% { background: var(--bg); } 50% { background: #220505; } 100% { background: var(--bg); } }
+    @keyframes flashRed { 0% { background: #050505; } 50% { background: #220505; } 100% { background: #050505; } }
 
     .loading-bar { width: 100%; height: 2px; background: var(--line); margin-top: 20px; overflow: hidden; position: relative; }
     .loading-fill { position: absolute; height: 100%; background: var(--gold); width: 0%; animation: load 3s linear forwards; }
     @keyframes load { to { width: 100%; } }
   </style>
 </head>
-<body>
+<body id="main-body">
   <div class="space"><div class="nebula"></div></div>
   <div class="progress-container"><div id="progress-bar"></div></div>
   
   <main class="wrap">
     <section id="intro" class="slide active">
       <h1>Diagnóstico de <strong>Alinhamento de Autoridade</strong></h1>
-      <p style="color:rgba(255,255,255,0.6); margin-bottom: 2rem;">Avaliação exclusiva para alinhar sua reputação real ao seu posicionamento no Instagram.</p>
+      <p style="color:rgba(255,255,255,0.6); margin-bottom: 2rem;">Avaliação estratégica para profissionais que buscam alinhar sua reputação real ao seu posicionamento digital.</p>
       <button class="btn" onclick="start()">Iniciar Diagnóstico</button>
     </section>
 
@@ -87,41 +87,43 @@
 
     <section id="loading-step" class="slide">
       <h1>Analisando seu <strong>perfil estratégico...</strong></h1>
-      <p style="color:var(--gold)">Mapeando inconsistências de posicionamento.</p>
+      <p style="color:var(--gold)">Identificando inconsistências de posicionamento.</p>
       <div class="loading-bar"><div class="loading-fill"></div></div>
     </section>
 
     <section id="final" class="slide">
       <h1>Diagnóstico <strong>Enviado.</strong></h1>
-      <p style="color:rgba(255,255,255,0.7); line-height:1.7;">Se houver alinhamento entre seu momento e meu trabalho de alto nível, entrarei em contato via WhatsApp.</p>
+      <p style="color:rgba(255,255,255,0.7); line-height:1.7;">Se houver alinhamento entre seu momento e meu trabalho, entrarei em contato via WhatsApp.</p>
     </section>
   </main>
 
   <script>
-    const ENDPOINT_URL = "SUA_URL_AQUI"; // <--- COLOQUE SUA URL AQUI
+    const ENDPOINT_URL = "SUA_URL_AQUI"; // <-- Troque pelo seu link do Apps Script
 
     const QUESTIONS = [
       { id:"nome", label:"Para começar, qual seu **nome completo**?", kind:"input", type:"text" },
       { id:"area", label:"Qual sua **área de atuação**?", kind:"input", type:"text" },
       { id:"faturamento", label:"Hoje, seu faturamento vem principalmente do:", kind:"choice", options:["Mercado Offline", "Mercado Online", "Equilibrado"] },
       { id:"nivel", label:"Você se considera um profissional:", kind:"choice", options:["Iniciante", "Em crescimento", "Consolidado no mercado"] },
-      { id:"percepcao", label:"Quando um cliente offline entra no seu Instagram, a percepção:", kind:"choice", options:["Aumenta", "Se mantém", "Diminui (Pareço amador)"], triggerPain: true },
-      { id:"sentimento", label:"Seu Instagram hoje representa bem quem você é profissionalmente?", kind:"choice", options:["Sim", "É neutro", "Não, me coloca abaixo do real"], triggerPain: true },
-      { id:"uso", label:"Hoje, seu Instagram é usado para:", kind:"choice", options:["Divulgar meu trabalho", "Postar quando sobra tempo", "Presença mínima", "Sem estratégia clara"] },
-      { id:"bloqueio", label:"Já deixou de postar por medo de parecer **amador**?", kind:"choice", options:["Sim", "Não"], triggerPain: true },
-      { id:"objetivo", label:"O Instagram deve servir principalmente para:", kind:"choice", options:["Seguidores", "Autoridade e Confiança", "Vendas Estratégicas"] },
-      { id:"invest", label:"Quanto pretende **investir mensalmente** no seu posicionamento?", kind:"choice", options:["R$ 1.500 – 3.000", "R$ 3.000 – 7.000", "R$ +7.000"] },
-      { id:"tempo", label:"Tempo disponível para aplicar a estratégia:", kind:"choice", options:["Pouco tempo", "Tempo limitado", "Sigo o direcionamento"] },
-      { id:"whatsapp", label:"Em qual **WhatsApp** podemos entrar em contato?", kind:"input", type:"tel" }
+      { id:"percepcao", label:"No Instagram, sua percepção de autoridade:", kind:"choice", options:["Aumenta", "Se mantém", "Diminui (Pareço menos do que sou)"], triggerPain: true },
+      { id:"sentimento", label:"Seu perfil hoje te coloca em um nível abaixo do real?", kind:"choice", options:["Sim", "É neutro", "Não, representa bem"], triggerPain: true },
+      { id:"uso", label:"Como você usa o Instagram hoje?", kind:"choice", options:["Divulgo meu trabalho", "Posto quando sobra tempo", "Sem estratégia clara"] },
+      { id:"bloqueio", label:"Já deixou de postar por medo de parecer **amador**?", kind:"choice", options:["Sim", "Às vezes", "Não"], triggerPain: true },
+      { id:"objetivo", label:"Para você, o Instagram deve servir para:", kind:"choice", options:["Crescer seguidores", "Gerar autoridade e confiança", "Vender serviços estrategicamente"] },
+      { id:"invest", label:"Quanto pretende **investir mensalmente** no seu posicionamento?", kind:"choice", options:["R$ 1.500 – R$ 3.000", "R$ 3.000 – R$ 7.000", "R$ +7.000"] },
+      { id:"tempo", label:"Tempo disponível para aplicar a estratégia:", kind:"choice", options:["Pouco tempo", "Tempo limitado", "Sigo o direcionamento total"] },
+      { id:"whatsapp", label:"Seu melhor **WhatsApp** (com DDD):", kind:"input", type:"tel" }
     ];
 
     let currentStep = 0;
     const answers = {};
+    let isTyping = false;
 
     function start() { showStep('form-step'); renderQuestion(); }
 
     function typeWriter(text, element, callback) {
       let i = 0;
+      isTyping = true;
       element.innerHTML = '';
       function type() {
         if (i < text.length) {
@@ -134,7 +136,10 @@
             i++;
           }
           setTimeout(type, 15);
-        } else if (callback) callback();
+        } else {
+          isTyping = false;
+          if (callback) callback();
+        }
       }
       type();
     }
@@ -145,21 +150,26 @@
       const area = document.getElementById('field-area');
       const nextBtn = document.getElementById('next-btn');
       
-      updateProgress();
+      // LIMPEZA TOTAL ANTES DE CADA PERGUNTA
       area.innerHTML = '';
       nextBtn.style.display = 'none';
+      updateProgress();
 
       typeWriter(q.label, label, () => {
         if(q.kind === 'choice') {
-          const div = document.createElement('div'); div.className = 'options';
+          const div = document.createElement('div');
+          div.className = 'options';
           q.options.forEach(o => {
-            const b = document.createElement('button'); b.className = 'opt';
+            const b = document.createElement('button');
+            b.className = 'opt';
             b.textContent = o;
             b.onclick = () => {
+              if(isTyping) return;
               answers[q.id] = o;
-              if(q.triggerPain && (o.includes('Diminui') || o.includes('Não') || o.includes('Sim') || o.includes('abaixo'))) {
-                document.body.classList.add('pain-flash');
-                setTimeout(() => document.body.classList.remove('pain-flash'), 600);
+              // INTERAÇÃO DE DOR (FLASH VERMELHO)
+              if(q.triggerPain && (o.includes('Diminui') || o.includes('Sim') || o.includes('abaixo'))) {
+                document.getElementById('main-body').classList.add('pain-flash');
+                setTimeout(() => document.getElementById('main-body').classList.remove('pain-flash'), 600);
               }
               next();
             };
@@ -167,31 +177,35 @@
           });
           area.appendChild(div);
         } else {
-          const i = document.createElement('input'); i.className = 'input-main'; i.type = q.type; i.placeholder = 'Digite e aperte Enter';
+          const i = document.createElement('input');
+          i.className = 'input-main';
+          i.type = q.type;
+          i.placeholder = 'Digite aqui e aperte Enter...';
           i.onkeydown = (e) => { if(e.key === 'Enter') next(); };
           area.appendChild(i);
           nextBtn.style.display = 'block';
-          setTimeout(() => i.focus(), 100);
+          setTimeout(() => i.focus(), 200);
         }
       });
     }
 
     function next() {
+      if(isTyping) return;
       const q = QUESTIONS[currentStep];
       if(q.kind === 'input') {
-        const val = document.querySelector('.input-main').value;
+        const val = document.querySelector('.input-main').value.trim();
         if(!val) return;
         answers[q.id] = val;
       }
       
-      // ANÁLISE ESTRATÉGICA (CARREGAMENTO)
+      // BLOCO DE CARREGAMENTO (INTERATIVIDADE)
       if (currentStep === 8) { 
         showStep('loading-step');
         setTimeout(() => {
           currentStep++;
           showStep('form-step');
           renderQuestion();
-        }, 3000);
+        }, 3200);
       } else if (currentStep < QUESTIONS.length - 1) {
         currentStep++;
         renderQuestion();
@@ -200,16 +214,9 @@
       }
     }
 
-    function updateProgress() { document.getElementById('progress-bar').style.width = ((currentStep / QUESTIONS.length) * 100) + '%'; }
-    function showStep(id) { document.querySelectorAll('.slide').forEach(s => s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
-
-    async function finish() {
-      showStep('final');
-      const payload = { submittedAt: new Date().toLocaleString(), ...answers };
-      await fetch(ENDPOINT_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(payload) });
+    function updateProgress() { 
+      document.getElementById('progress-bar').style.width = ((currentStep / QUESTIONS.length) * 100) + '%'; 
     }
-
-    document.getElementById('next-btn').addEventListener('click', next);
-  </script>
-</body>
-</html>
+    
+    function showStep(id) { 
+      document.querySelectorAll('.
