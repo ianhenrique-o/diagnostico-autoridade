@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Diagnóstico de Autoridade | High-End</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505; --text: #ffffff; --gold: #E6D3A3;
+      --accent: rgba(230, 211, 163, 0.4); --glass: rgba(255, 255, 255, 0.03);
+      --line: rgba(255, 255, 255, 0.08); --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0; min-height: 100vh; font-family: 'Montserrat', sans-serif;
+      background: var(--bg); color: var(--text); display: flex;
+      flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .space { position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #050505 100%); }
+    .nebula {
+      position: absolute; inset: -50%;
+      background: radial-gradient(circle at 20% 30%, rgba(230,211,163,0.05) 0%, transparent 40%),
+                  radial-gradient(circle at 80% 70%, rgba(255,255,255,0.03) 0%, transparent 40%);
+      filter: blur(80px); animation: drift 20s infinite alternate linear;
+    }
+    @keyframes drift { from { transform: rotate(0deg) scale(1); } to { transform: rotate(5deg) scale(1.1); } }
+    .progress-container { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: var(--line); z-index: 10; }
+    #progress-bar { height: 100%; width: 0%; background: var(--gold); transition: width 0.6s var(--ease); box-shadow: 0 0 15px var(--gold); }
+    .wrap { width: 90%; max-width: 750px; position: relative; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.8s var(--ease) forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    
+    h1 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); font-weight: 300; line-height: 1.3; margin-bottom: 2rem; min-height: 3.5rem; }
+    h1 strong { font-weight: 600; color: var(--gold); }
+    
+    .options { display: grid; gap: 10px; margin-top: 1rem; }
+    .opt {
+      background: var(--glass); border: 1px solid var(--line); padding: 1.1rem;
+      border-radius: 12px; color: rgba(255,255,255,0.8); text-align: left;
+      cursor: pointer; transition: all 0.3s var(--ease); font-size: 0.95rem; font-family: inherit;
+    }
+    .opt:hover { background: rgba(255,255,255,0.08); border-color: var(--gold); }
+    .opt.selected { background: var(--gold); color: #000; font-weight: 600; transform: scale(1.02); }
+
+    .input-main {
+      width: 100%; background: transparent; border: none; border-bottom: 2px solid var(--line);
+      padding: 1rem 0; font-size: 1.4rem; color: var(--gold); outline: none; font-family: inherit;
+    }
+
+    .btn {
+      background: var(--gold); color: #000; border: none; padding: 1rem 2.5rem;
+      border-radius: 100px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.1em; cursor: pointer; transition: all 0.3s var(--ease); margin-top: 2rem;
+    }
+    
+    /* Efeito de "Dor" Visual */
+    .pain-flash { animation: flashRed 0.5s var(--ease); }
+    @keyframes flashRed { 0% { background: var(--bg); } 50% { background: #2a0a0a; } 100% { background: var(--bg); } }
+
+    .loading-bar { width: 100%; height: 2px; background: var(--line); margin-top: 20px; overflow: hidden; position: relative; }
+    .loading-fill { position: absolute; height: 100%; background: var(--gold); width: 0%; animation: load 3s linear forwards; }
+    @keyframes load { to { width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="space"><div class="nebula"></div></div>
+  <div class="progress-container"><div id="progress-bar"></div></div>
+  
+  <main class="wrap">
+    <section id="intro" class="slide active">
+      <h1>Diagnóstico de <strong>Alinhamento de Autoridade</strong></h1>
+      <p style="color:rgba(255,255,255,0.6); margin-bottom: 2rem;">Descubra o nível de desalinhamento entre sua reputação real e sua presença no Instagram.</p>
+      <button class="btn" onclick="start()">Iniciar Avaliação</button>
+    </section>
+
+    <section id="form-step" class="slide">
+      <h1 id="question-label"></h1>
+      <div id="field-area"></div>
+      <button class="btn" id="next-btn" style="display:none;">Próximo</button>
+    </section>
+
+    <section id="loading-step" class="slide">
+      <h1>Analisando seu <strong>perfil estratégico...</strong></h1>
+      <p style="color:var(--gold)">Mapeando inconsistências de posicionamento.</p>
+      <div class="loading-bar"><div class="loading-fill"></div></div>
+    </section>
+
+    <section id="final" class="slide">
+      <h1>Diagnóstico <strong>Enviado</strong></h1>
+      <p id="final-msg" style="color:rgba(255,255,255,0.7); line-height:1.7;">Se houver alinhamento entre seu momento e meu trabalho de alto nível, entrarei em contato via WhatsApp.</p>
+    </section>
+  </main>
+
+  <script>
+    const ENDPOINT_URL = "SUA_URL_AQUI"; 
+
+    const QUESTIONS = [
+      { id:"nome", label:"Para começar, qual seu **nome completo**?", kind:"input", type:"text" },
+      { id:"area", label:"Qual sua **área de atuação**?", kind:"input", type:"text" },
+      { id:"percepcao", label:"No Instagram, sua **percepção de autoridade**:", kind:"choice", options:["Aumenta", "Se mantém", "Diminui (Pareço menos do que sou)"], triggerPain: true },
+      { id:"sentimento", label:"Seu perfil hoje te coloca em um **nível abaixo** do real?", kind:"choice", options:["Sim", "É neutro", "Não, representa bem"], triggerPain: true },
+      { id:"uso", label:"Como você usa o Instagram hoje?", kind:"choice", options:["Estratégico", "Posto quando sobra tempo", "Sem estratégia clara"] },
+      { id:"bloqueio", label:"Já deixou de postar por medo de parecer **amador**?", kind:"choice", options:["Sim", "Às vezes", "Não"], triggerPain: true },
+      { id:"invest", label:"Quanto pretende **investir mensalmente** no seu posicionamento?", kind:"choice", options:["R$ 1.500 – R$ 3.000", "R$ 3.000 – R$ 7.000", "R$ +7.000"] },
+      { id:"whatsapp", label:"Seu melhor **WhatsApp** (com DDD):", kind:"input", type:"tel" }
+    ];
+
+    let currentStep = 0;
+    const answers = {};
+
+    function start() { showStep('form-step'); renderQuestion(); }
+
+    function typeWriter(text, element) {
+      let i = 0;
+      element.innerHTML = '';
+      function type() {
+        if (i < text.length) {
+          if (text.substr(i, 2) === '**') {
+            let end = text.indexOf('**', i + 2);
+            let boldText = text.substring(i + 2, end);
+            element.innerHTML += `<strong>${boldText}</strong>`;
+            i = end + 2;
+          } else {
+            element.innerHTML += text.charAt(i);
+            i++;
+          }
+          setTimeout(type, 20);
+        }
+      }
+      type();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentStep];
+      const label = document.getElementById('question-label');
+      const area = document.getElementById('field-area');
+      const nextBtn = document.getElementById('next-btn');
+      
+      updateProgress();
+      typeWriter(q.label, label);
+      area.innerHTML = '';
+      nextBtn.style.display = q.kind === 'input' ? 'block' : 'none';
+
+      if(q.kind === 'choice') {
+        const div = document.createElement('div'); div.className = 'options';
+        q.options.forEach(o => {
+          const b = document.createElement('button'); b.className = 'opt';
+          b.textContent = o;
+          b.onclick = () => {
+            answers[q.id] = o;
+            if(q.triggerPain && (o.includes('Diminui') || o.includes('Sim'))) {
+              document.body.classList.add('pain-flash');
+              setTimeout(() => document.body.classList.remove('pain-flash'), 500);
+            }
+            next();
+          };
+          div.appendChild(b);
+        });
+        area.appendChild(div);
+      } else {
+        const i = document.createElement('input'); i.className = 'input-main'; i.type = q.type;
+        i.onkeydown = (e) => { if(e.key === 'Enter') next(); };
+        area.appendChild(i); setTimeout(() => i.focus(), 500);
+      }
+    }
+
+    function next() {
+      const q = QUESTIONS[currentStep];
+      if(q.kind === 'input') {
+        const val = document.querySelector('.input-main').value;
+        if(!val) return;
+        answers[q.id] = val;
+      }
+      
+      if (currentStep === 5) { // Após a pergunta de "bloqueio", mostra análise
+        showStep('loading-step');
+        setTimeout(() => {
+          currentStep++;
+          showStep('form-step');
+          renderQuestion();
+        }, 3200);
+      } else if (currentStep < QUESTIONS.length - 1) {
+        currentStep++;
+        renderQuestion();
+      } else {
+        finish();
+      }
+    }
+
+    function updateProgress() { document.getElementById('progress-bar').style.width = ((currentStep / QUESTIONS.length) * 100) + '%'; }
+    function showStep(id) { document.querySelectorAll('.slide').forEach(s => s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+
+    async function finish() {
+      showStep('final');
+      await fetch(ENDPOINT_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(answers) });
+    }
+
+    document.getElementById('next-btn').addEventListener('click', next);
+  </script>
+</body>
+</html>
